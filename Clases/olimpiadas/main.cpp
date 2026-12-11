@@ -3,7 +3,7 @@
 #include <map>
 #include <string>
 #include <vector>
-#include <algorithm>
+#include<limits>
 
 using namespace std;
 
@@ -12,6 +12,23 @@ void ShowPromptList(vector<string>& opts){
 		string opt = opts[i-1];
 		printf("[%d] %s \n", i, opt.c_str());
 	}
+}
+
+#define REPEAT_INFO(value) while (!safe_cin(value)){       \
+	printf("Dato inválido, vuelve a insertarlo: "); }
+
+template <typename T>
+bool safe_cin(T& value)
+{
+    if (cin >> value)
+    {
+        return true;
+    }
+
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    return false;
 }
 
 class Objeto {
@@ -24,7 +41,7 @@ class Objeto {
 
 		Objeto() {}
 
-	void Modify(int code){
+	void Modify(){
 		vector<string> values = {"Descripción", "Precio", "Stock", "Volver"};
 		int opt = 0;
 
@@ -34,23 +51,23 @@ class Objeto {
 
 		bool repeating = true;
 		while (repeating){
-			printf("Selecciona otra opción: ");
-			cin >> opt;
+			REPEAT_INFO(opt)
 			switch (opt) {
 				case 1:
 					// desc
 					printf("Inserta la nueva descripción: ");
+					this->desc.clear();
 					cin >> this->desc;
 					break;
 				case 2:
 					// precio
 					printf("Inserta el nuevo precio: ");
-					cin >> this->price;
+					REPEAT_INFO(this->price);
 					break;
 				case 3:
 					// stock
 					printf("Inserta el nuevo stock: ");
-					cin >> this->stock;
+					REPEAT_INFO(this->stock)
 					break;
 				case 4:
 					repeating = false;
@@ -66,14 +83,14 @@ class Objeto {
 };
 
 void MostrarPresupuesto(const map<int, Objeto>& articles){
-	int final_price = 0;
+	float final_price = 0;
 
 	for (const auto&[k, p] : articles){
-		int tmp_price = p.stock * p.price;
+		float tmp_price = p.stock * p.price;
 		final_price += tmp_price;
 	}
 
-	printf("Para conseguir el stock de todos los productos se necesita un presupuesto de: %d", final_price);
+	printf("Para conseguir el stock de todos los productos se necesita un presupuesto de: %.02f", final_price);
 
 }
 
@@ -93,13 +110,13 @@ int main(){
 		printf("Selecciona una opción: \n");
 		ShowPromptList(options);
 
-		int opt = 0;;
-		cin >> opt;
+		int opt = 0;
+		REPEAT_INFO(opt);
 		int code = 0;
 
-		if (opt != 6){
+		if (opt != 6 || opt != 3){
 			printf("Inserta un código para el producto: ");
-			cin >> code;
+			REPEAT_INFO(code)
 
 		}
 		
@@ -113,7 +130,7 @@ int main(){
 				break;
 
 			case 3:
-				articles[code].Modify(code);
+				articles[code].Modify();
 				break;
 
 			case 4:

@@ -55,8 +55,8 @@ int main(){
 
 	InitWindow(WIDTH, HEIGHT, "Pendulum");
 
-	Pendulum pendulum1 = Pendulum(100, {WIDTH/2,HEIGHT/2}, 170, true);
-	Pendulum pendulum2 = Pendulum(100, {WIDTH/3,HEIGHT/3}, 90, false);
+	Pendulum pendulum1 = Pendulum(100, {(float)WIDTH/2,(float)HEIGHT/2}, 170, true);
+	Pendulum pendulum2 = Pendulum(100, {(float)WIDTH/3,(float)HEIGHT/3}, 90, false);
 
 
 	SetTargetFPS(60);

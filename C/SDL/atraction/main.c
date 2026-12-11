@@ -18,8 +18,6 @@ typedef struct {
 	SDL_Point position;
 	float mass;
 	Vector2 velocity;
-
-
 } Body;
 
 typedef struct {
@@ -37,7 +35,7 @@ float GetForce(Body* this, Body* other){
 	return GRAVITATIONAL_CONSTANT * ((this->mass * other->mass) / distanceSquared);
 }
 
-float GetVelocity(float force, )
+float GetVelocity(float force );
 
 // SDL_Point GetNextPosition(Body* this, Body* other){
 //
